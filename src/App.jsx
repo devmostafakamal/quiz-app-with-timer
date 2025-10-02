@@ -130,7 +130,13 @@ function App() {
   const totalPages = Math.ceil(quizData.length / questionsPerPage);
   // Timer logic
   useEffect(() => {
-    if (!timerActive) return; // Timer won't start until active
+    if (!timerActive) return;
+
+    // যদি quiz শেষ হয়ে যায়, timer বন্ধ
+    if (answered === quizData.length) {
+      setTimerActive(false);
+      return;
+    }
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -143,7 +149,7 @@ function App() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timerActive]);
+  }, [timerActive, answered]);
 
   const handleSelect = (qId, optionId) => {
     if (!selectOption[qId] && timeLeft > 0) {
