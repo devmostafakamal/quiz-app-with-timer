@@ -1,0 +1,49 @@
+/* {quizData.map((data) => {
+       
+        return (
+          <div
+            key={data.id}
+            className="mb-6 p-4 border rounded-lg shadow-sm bg-white"
+          >
+            <h2 className="text-xl font-semibold mb-4">{data.question}</h2>
+            <div className="flex flex-col gap-3">
+              {data.options.map((option) => {
+                const isSelected = userAnswer === option.id;
+                const isCorrect = data.correctOptionId === option.id;
+
+                // determine styling
+                let optionClass =
+                  "text-left p-3 rounded-lg border flex justify-between items-center";
+                if (userAnswer) {
+                  if (isCorrect) {
+                    optionClass += " bg-green-100 border-green-400";
+                  } else if (isSelected && !isCorrect) {
+                    optionClass += " bg-red-100 border-red-400";
+                  } else {
+                    optionClass += " border-gray-300";
+                  }
+                } else {
+                  optionClass += " hover:bg-gray-100";
+                }
+
+                return (
+                  <button
+                    key={option.id}
+                    onClick={() => handleSelect(data.id, option.id)}
+                    className={optionClass}
+                    disabled={!!userAnswer}
+                  >
+                    <span>{option.text}</span>
+                    {userAnswer && isCorrect && (
+                      <FaCheckCircle className="text-green-600" />
+                    )}
+                    {userAnswer && isSelected && !isCorrect && (
+                      <FaTimesCircle className="text-red-600" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })} */
