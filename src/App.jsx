@@ -151,6 +151,10 @@ function App() {
     return () => clearInterval(timer);
   }, [timerActive, answered]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [page]);
+
   const handleSelect = (qId, optionId) => {
     if (!selectOption[qId] && timeLeft > 0) {
       if (!timerActive) setTimerActive(true); // Start timer on first click
